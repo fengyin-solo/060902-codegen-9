@@ -266,58 +266,11 @@ const themes = [
 ]
 
 const hasAnyContent = computed(() => {
-  return store.loveLetters.length > 0 || allGuessPosts.value.length > 0
+  return store.loveLetters.length > 0 || store.anonymousPosts.length > 0
 })
 
 const allGuessPosts = computed(() => {
-  const demoPosts = [
-    {
-      id: 'demo1',
-      message: '想你了，真的好想好想',
-      date: Date.now() - 86400000,
-      isSent: false,
-      context: null,
-      tags: [{ type: 'miss', text: '思念' }],
-      guesses: [
-        { id: 'g1', text: '应该是异地恋，好久没见了吧？', likes: 12 },
-        { id: 'g2', text: '会不会是刚吵架和好？', likes: 8 }
-      ],
-      anonymous: true,
-      originalConversation: null
-    },
-    {
-      id: 'demo2',
-      message: '晚安，梦里见 🌙',
-      date: Date.now() - 86400000 * 2,
-      isSent: true,
-      context: {
-        prev: '今天好累啊，先睡了',
-        next: '晚安呀，明天见 ❤️'
-      },
-      tags: [{ type: 'night', text: '晚安' }],
-      guesses: [
-        { id: 'g3', text: '好甜！应该是热恋期吧', likes: 25 }
-      ],
-      anonymous: true,
-      originalConversation: null
-    },
-    {
-      id: 'demo3',
-      message: '对不起，我错了还不行吗 😢',
-      date: Date.now() - 86400000 * 3,
-      isSent: true,
-      context: null,
-      tags: [{ type: 'sorry', text: '道歉' }],
-      guesses: [
-        { id: 'g4', text: '是不是又忘了什么纪念日？', likes: 32 },
-        { id: 'g5', text: '我猜是打游戏忘了回消息', likes: 28 },
-        { id: 'g6', text: '感觉是惹女朋友生气了哈哈哈', likes: 19 }
-      ],
-      anonymous: true,
-      originalConversation: null
-    }
-  ]
-  return [...store.anonymousPosts, ...demoPosts].sort((a, b) => b.date - a.date)
+  return [...store.anonymousPosts].sort((a, b) => b.date - a.date)
 })
 
 const selectedLetters = computed(() => {
@@ -328,7 +281,7 @@ const selectedLetters = computed(() => {
 
 const selectedPosts = computed(() => {
   const ids = store.memoryAlbum.selectedPostIds
-  if (ids.length === 0) return allGuessPosts.value.slice(0, 3)
+  if (ids.length === 0) return allGuessPosts.value
   return allGuessPosts.value.filter(p => ids.includes(p.id))
 })
 
