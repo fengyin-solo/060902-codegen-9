@@ -208,3 +208,32 @@ main {
     padding: 1rem;
   }
 }
+
+@media print {
+  body {
+    background: white !important;
+  }
+
+  .site-header,
+  .site-footer {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  #app {
+    min-height: auto;
+  }
+
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+  }
+
+  .btn {
+    display: none !important;
+  }
+}
